@@ -1,96 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="bc6949b95d02921c52576aabf6bf3ef0"/>
 <title>CYBER TAHAMID HOSSAIN</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
 html,body{width:100%;overflow-x:hidden}
-body{background:#000;color:#fff;min-height:100vh}
-/* BACKGROUND - নিচে হালকা Blur */
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#000;pointer-events:none}
-.bg i{position:absolute;border-radius:50%;filter:blur(45px);opacity:.14}
-.bg i:nth-child(1){width:340px;height:340px;left:-100px;top:-40px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
-.bg i:nth-child(2){width:300px;height:300px;right:-80px;top:45%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%)}
-.bg i:nth-child(3){width:360px;height:360px;left:20%;bottom:-140px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%)}
-/* GLASS - প্রায় পুরা কালো, সাদা একদম হালকা */
-.glass{position:relative;background:rgba(8,8,10,.72);backdrop-filter:blur(6px) saturate(110%);-webkit-backdrop-filter:blur(6px) saturate(110%);border:1px solid rgba(255,255,255,.10);border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.65);overflow:hidden}
-.glass::before{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg, transparent 42%, rgba(255,255,255,.06) 48%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.06) 52%, transparent 58%);pointer-events:none;z-index:0;transform:translateX(var(--shine,-60%));will-change:transform}
-.glass::after{content:"";position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);pointer-events:none;z-index:1}
-.wrap{max-width:1080px;margin:auto;padding:24px 16px 40px;width:100%;position:relative;z-index:1}
-h1{font-family:'Space Grotesk';font-size:clamp(30px,5vw,54px);text-align:center;line-height:1.05}
-.hero{padding:36px 24px;text-align:center;margin-top:18px}
-.hero img{width:112px;height:112px;border-radius:50%;border:1px solid rgba(255,255,255,.28);object-fit:cover;background:#111;position:relative;z-index:2;cursor:pointer;touch-action:manipulation}
-.hero h2{font-family:'Space Grotesk';font-size:22px;margin-top:14px;position:relative;z-index:2}
-.hero p{font-size:14px;line-height:1.7;opacity:.92;max-width:640px;margin:12px auto;position:relative;z-index:2}
-.sec{padding:26px;margin-top:18px;width:100%}.sec h3{font-family:'Space Grotesk';font-size:19px;margin-bottom:6px;position:relative;z-index:2}.sec .secBio{font-size:13px;opacity:.75;margin-bottom:16px;position:relative;z-index:2;line-height:1.6}
-.linkList{display:flex;flex-direction:column;gap:12px;position:relative;z-index:2}.linkItem{padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);display:block;text-decoration:none;color:inherit}.linkItem b{font-size:14px;display:block;margin-bottom:4px;word-break:break-word}.link-url{font-size:13px;opacity:.65;word-break:break-all}
+body{
+  background:linear-gradient(135deg,#f8fbff 0%,#eef5ff 45%,#f4f9ff 100%);
+  color:#0f172a;
+  min-height:100vh;
+}
+
+/* WHITE & SKY LIQUID BLUR BACKGROUND */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(75px);opacity:.65}
+.bg i:nth-child(1){width:420px;height:420px;left:-110px;top:-60px;background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%)}
+.bg i:nth-child(2){width:380px;height:380px;right:-90px;top:38%;background:radial-gradient(circle,rgba(147,197,253,.42),transparent 70%)}
+.bg i:nth-child(3){width:440px;height:440px;left:18%;bottom:-150px;background:radial-gradient(circle,rgba(186,230,253,.45),transparent 70%)}
+
+/* WHITE FROSTED LIQUID GLASS */
+.glass{
+  position:relative;
+  background:rgba(255,255,255,.62);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:30px;
+  box-shadow:0 12px 36px rgba(15,23,42,.07), inset 0 1px 1px rgba(255,255,255,.95);
+  overflow:hidden;
+}
+.glass::before{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 48%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.45) 52%,transparent 60%);
+  pointer-events:none;
+  z-index:0;
+  transform:translateX(var(--shine,-60%));
+  will-change:transform;
+}
+.glass::after{
+  content:"";
+  position:absolute;
+  top:0;left:15%;right:15%;height:1.5px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,1),transparent);
+  pointer-events:none;
+  z-index:1;
+}
+
+.wrap{max-width:1080px;margin:auto;padding:28px 16px 44px;width:100%;position:relative;z-index:1}
+h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(30px,5vw,54px);
+  text-align:center;
+  line-height:1.06;
+  color:#0f172a;
+  letter-spacing:-0.02em;
+}
+.hero{padding:38px 24px;text-align:center;margin-top:18px}
+.hero img{
+  width:114px;height:114px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.95);
+  box-shadow:0 10px 25px rgba(14,165,233,.18);
+  object-fit:cover;background:#e2e8f0;
+  position:relative;z-index:2;cursor:pointer;touch-action:manipulation;
+}
+.hero h2{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-top:14px;color:#0f172a;position:relative;z-index:2}
+.hero p{font-size:14px;line-height:1.7;color:#334155;max-width:640px;margin:12px auto;position:relative;z-index:2}
+
+.sec{padding:26px;margin-top:18px;width:100%}
+.sec h3{font-family:'Space Grotesk',sans-serif;font-size:19px;margin-bottom:6px;color:#0f172a;position:relative;z-index:2}
+.sec .secBio{font-size:13px;color:#475569;margin-bottom:16px;position:relative;z-index:2;line-height:1.6}
+
+.linkList{display:flex;flex-direction:column;gap:12px;position:relative;z-index:2}
+.linkItem{
+  padding:16px 18px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.9);
+  background:rgba(255,255,255,.55);
+  box-shadow:0 4px 14px rgba(15,23,42,.04);
+  display:block;text-decoration:none;color:#0f172a;
+  transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.linkItem:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,.85);
+  box-shadow:0 8px 20px rgba(14,165,233,.12);
+}
+.linkItem b{font-size:14px;display:block;margin-bottom:4px;word-break:break-word;color:#0f172a}
+.link-url{font-size:13px;color:#0284c7;word-break:break-all}
+
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding:26px 16px}.sec{padding:20px 16px}}
-.card{padding:22px}.card h3,.card p{position:relative;z-index:2}.card p{font-size:13px;opacity:.82;line-height:1.6;margin-top:6px}
-#adminPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.70);z-index:99999;place-items:center;padding:16px;overflow:auto}
+.card{padding:22px}
+.card h3,.card p{position:relative;z-index:2}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:18px;color:#0f172a}
+.card p{font-size:13px;color:#475569;line-height:1.6;margin-top:6px}
+
+/* WHITE LIQUID GLASS ADMIN PANEL */
+#adminPanel{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);backdrop-filter:blur(10px);z-index:99999;place-items:center;padding:16px;overflow:auto}
 #adminPanel.open{display:grid}
-.panel{width:100%;max-width:520px;padding:28px 24px;background:rgba(12,12,14,.95);border:1px solid rgba(255,255,255,.15);border-radius:34px;color:#fff;max-height:92vh;overflow:auto}
-.panel h3{font-family:'Space Grotesk';font-size:24px}.panel input,.panel textarea,.panel select{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:#000;color:#fff;margin:6px 0;outline:none;font-size:14px}.panel button{width:100%;padding:13px;border-radius:14px;border:0;background:#fff;color:#000;font-weight:800;cursor:pointer;margin-top:8px}.panel label{font-size:12px;opacity:.85;display:block;margin-top:12px}.divider{height:1px;background:rgba(255,255,255,.15);margin:18px 0}#loginMsg{font-size:14px;font-weight:700;margin-top:10px;min-height:20px}
-.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1;padding:11px 6px;font-size:12px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.20);font-weight:700;cursor:pointer}.tabs button.active{background:#fff;color:#000}
+.panel{
+  width:100%;max-width:520px;padding:28px 24px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(24px);
+  border:1px solid #fff;
+  border-radius:34px;
+  box-shadow:0 24px 60px rgba(15,23,42,.18);
+  color:#0f172a;max-height:92vh;overflow:auto;
+}
+.panel h3{font-family:'Space Grotesk',sans-serif;font-size:24px;color:#0f172a}
+.panel input,.panel textarea,.panel select{
+  width:100%;padding:13px 16px;border-radius:14px;
+  border:1px solid rgba(148,163,184,.45);
+  background:rgba(255,255,255,.9);
+  color:#0f172a;margin:6px 0;outline:none;font-size:14px;
+}
+.panel input:focus,.panel textarea:focus,.panel select:focus{border-color:#0284c7}
+.panel button{
+  width:100%;padding:13px;border-radius:14px;border:0;
+  background:#0f172a;color:#fff;font-weight:700;cursor:pointer;margin-top:8px;
+}
+.panel label{font-size:12px;color:#475569;font-weight:600;display:block;margin-top:12px}
+.divider{height:1px;background:rgba(148,163,184,.3);margin:18px 0}
+#loginMsg{font-size:14px;font-weight:700;margin-top:10px;min-height:20px}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tabs button{flex:1;padding:11px 6px;font-size:12px;border-radius:12px;background:rgba(15,23,42,.07);color:#0f172a;border:1px solid rgba(15,23,42,.12);font-weight:700;cursor:pointer}
+.tabs button.active{background:#0284c7;color:#fff;border-color:#0284c7}
 .tabBox{display:none}.tabBox.show{display:block}
-.editRow{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;margin:8px 0}.editRow b{font-size:13px;display:block;word-break:break-all}.editRow span{font-size:12px;opacity:.7;word-break:break-all}.editRow .rowBtns{display:flex;gap:8px;margin-top:8px}.editRow .rowBtns button{padding:8px;font-size:12px;margin:0}
-.moveBtns{display:flex;gap:8px;margin-top:12px}.moveBtns button{flex:1;padding:11px !important;font-size:13px !important;margin:0 !important}
-.delSectionBtn{width:100%;padding:11px;border-radius:12px;border:0;background:#ff2d55 !important;color:#fff !important;font-weight:800;cursor:pointer;margin-top:8px}
+.editRow{background:rgba(255,255,255,.75);border:1px solid rgba(148,163,184,.35);border-radius:14px;padding:12px;margin:8px 0}
+.editRow b{font-size:13px;display:block;word-break:break-all;color:#0f172a}
+.editRow span{font-size:12px;color:#0284c7;word-break:break-all}
+.editRow .rowBtns{display:flex;gap:8px;margin-top:8px}
+.editRow .rowBtns button{padding:8px;font-size:12px;margin:0}
+.moveBtns{display:flex;gap:8px;margin-top:12px}
+.moveBtns button{flex:1;padding:11px !important;font-size:13px !important;margin:0 !important}
+.delSectionBtn{width:100%;padding:11px;border-radius:12px;border:0;background:#ef4444 !important;color:#fff !important;font-weight:800;cursor:pointer;margin-top:8px}
+.syncBadge{font-size:11px;color:#0284c7;font-weight:600;margin-top:6px;display:inline-block}
 </style>
 </head>
 <body>
 <div class="bg"><i></i><i></i><i></i></div>
 <div class="wrap">
   <h1 id="mainName">CYBER TAHAMID<br>HOSSAIN</h1>
-  <div class="hero glass"><img id="profilePic" src="https://github.com/TahamidOfficial.png" onerror="this.src='https://ui-avatars.com/api/?name=CYBER+TAHAMID&background=000&color=fff&size=200'"><h2 id="profileName">CYBER TAHAMID HOSSAIN</h2><p id="bioText">I am Cyber Tahamid Hossain. I will be a successful man. I love Cyber Security, Web Development and New Technology.</p></div>
+  <div class="hero glass">
+    <img id="profilePic" src="https://github.com/TahamidOfficial.png" onerror="this.src='https://ui-avatars.com/api/?name=CYBER+TAHAMID&background=0284c7&color=fff&size=200'">
+    <h2 id="profileName">CYBER TAHAMID HOSSAIN</h2>
+    <p id="bioText">I am Cyber Tahamid Hossain. I will be a successful man. I love Cyber Security, Web Development and New Technology.</p>
+  </div>
+
   <div id="allSections">
-    <div class="sec glass" data-section="My Websites"><h3>My Websites</h3><p class="secBio"></p><div class="linkList"><a class="linkItem" href="https://github.com/TahamidOfficial" target="_blank"><b>My Portfolio</b><span class="link-url">https://github.com/TahamidOfficial</span></a></div></div>
-    <div class="sec glass" data-section="My Social Media"><h3>My Social Media</h3><p class="secBio"></p><div class="linkList"><a class="linkItem" href="https://github.com/TahamidOfficial" target="_blank"><b>GitHub Account</b><span class="link-url">https://github.com/TahamidOfficial</span></a><a class="linkItem" href="mailto:tahamidbusiness1m@gmail.com"><b>Business Email</b><span class="link-url">tahamidbusiness1m@gmail.com</span></a></div></div>
+    <div class="sec glass" data-section="My Websites">
+      <h3>My Websites</h3>
+      <p class="secBio"></p>
+      <div class="linkList">
+        <a class="linkItem" href="https://github.com/TahamidOfficial" target="_blank">
+          <b>My Portfolio</b>
+          <span class="link-url">https://github.com/TahamidOfficial</span>
+        </a>
+      </div>
+    </div>
+    <div class="sec glass" data-section="My Social Media">
+      <h3>My Social Media</h3>
+      <p class="secBio"></p>
+      <div class="linkList">
+        <a class="linkItem" href="https://github.com/TahamidOfficial" target="_blank">
+          <b>GitHub Account</b>
+          <span class="link-url">https://github.com/TahamidOfficial</span>
+        </a>
+        <a class="linkItem" href="mailto:tahamidbusiness1m@gmail.com">
+          <b>Business Email</b>
+          <span class="link-url">tahamidbusiness1m@gmail.com</span>
+        </a>
+      </div>
+    </div>
   </div>
-  <div class="grid"><div class="card glass"><h3>Cyber Security</h3><p>Ethical Hacking and Security Research.</p></div><div class="card glass"><h3>Web Developer</h3><p>Modern Liquid Glass Websites and Portfolio.</p></div><div class="card glass"><h3>My Goal</h3><p>To become a successful Cyber Expert from Bangladesh.</p></div></div>
-  <p style="text-align:center;font-size:12px;opacity:.5;margin-top:20px">© CYBER TAHAMID HOSSAIN. All Rights Reserved.</p>
+
+  <div class="grid">
+    <div class="card glass">
+      <h3>Cyber Security</h3>
+      <p>Ethical Hacking and Security Research.</p>
+    </div>
+    <div class="card glass">
+      <h3>Web Developer</h3>
+      <p>Modern Liquid Glass Websites and Portfolio.</p>
+    </div>
+    <div class="card glass">
+      <h3>My Goal</h3>
+      <p>To become a successful Cyber Expert from Bangladesh.</p>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:12px;color:#64748b;margin-top:22px">© CYBER TAHAMID HOSSAIN. All Rights Reserved.</p>
 </div>
-<div id="adminPanel"><div class="panel">
-  <h3>Admin Panel</h3>
-  <div id="loginBox"><label>Enter Admin PIN</label><input type="password" id="pinInput" placeholder="Enter PIN" inputmode="numeric"><button type="button" onclick="checkPIN()">Login</button><p id="loginMsg"></p></div>
-  <div id="adminForm" style="display:none">
-    <div class="tabs"><button type="button" id="tabBtn1" class="active" onclick="showTab('profile')">1. Profile</button><button type="button" id="tabBtn2" onclick="showTab('links')">2. Edit Link</button><button type="button" id="tabBtn3" onclick="showTab('add')">3. Add Option</button></div>
-    <div id="tab-profile" class="tabBox show"><label>Name Change</label><input id="editName" placeholder="Enter New Name"><label>Bio Change</label><textarea id="editBio" placeholder="Enter New Bio"></textarea><label>Photo Change (Photo URL)</label><input id="editPic" placeholder="Enter Photo URL"><button type="button" onclick="saveProfile()">Save Profile</button><div class="divider"></div><label>Change Admin PIN</label><input id="newPIN" placeholder="Enter New PIN" type="password"><button type="button" onclick="changePIN()" style="background:#ffcc00">Change PIN</button></div>
-    <div id="tab-links" class="tabBox"><label>Select Option</label><select id="existingSection" onchange="renderEditLinks()"></select><div class="moveBtns"><button type="button" onclick="moveSection(-1)">⬆️ Move Up</button><button type="button" onclick="moveSection(1)">⬇️ Move Down</button></div><button type="button" class="delSectionBtn" onclick="deleteCurrentSection()">🗑️ Delete This Option</button><div id="editList" style="margin-top:14px"></div><div class="divider"></div><label>Add Link To This Option</label><input id="existLinkTitle" placeholder="Link Title"><input id="existLinkUrl" placeholder="https://..."><button type="button" onclick="addToExisting()" style="background:#00d4ff">Add Link</button></div>
-    <div id="tab-add" class="tabBox"><label>Select Option / Create New</label><select id="addSelect" onchange="onAddSelect()"><option value="__new">+ Create New Option</option></select><label>Option Name</label><input id="newSectionName" placeholder="Example: My Tools"><label>Option Bio / Description</label><textarea id="newSectionBio" placeholder="Example: My best tools list..."></textarea><label>First Link Title (Optional)</label><input id="newLinkTitle" placeholder="Example: My Facebook"><label>First Link URL (Optional)</label><input id="newLinkUrl" placeholder="https://..."><button type="button" onclick="addNewOption()" style="background:#00d4ff">Save Option</button></div>
-    <button type="button" onclick="logoutAdmin()" style="background:rgba(255,255,255,.2);color:#fff;margin-top:16px">Logout</button>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div class="panel">
+    <h3>Admin Panel</h3>
+    <span class="syncBadge" id="fbStatus">Connecting to Firebase...</span>
+    <div id="loginBox">
+      <label>Enter Admin PIN</label>
+      <input type="password" id="pinInput" placeholder="Enter PIN" inputmode="numeric">
+      <button type="button" onclick="checkPIN()">Login</button>
+      <p id="loginMsg"></p>
+    </div>
+    <div id="adminForm" style="display:none">
+      <div class="tabs">
+        <button type="button" id="tabBtn1" class="active" onclick="showTab('profile')">1. Profile</button>
+        <button type="button" id="tabBtn2" onclick="showTab('links')">2. Edit Link</button>
+        <button type="button" id="tabBtn3" onclick="showTab('add')">3. Add Option</button>
+      </div>
+      <div id="tab-profile" class="tabBox show">
+        <label>Name Change</label>
+        <input id="editName" placeholder="Enter New Name">
+        <label>Bio Change</label>
+        <textarea id="editBio" placeholder="Enter New Bio"></textarea>
+        <label>Photo Change (Photo URL)</label>
+        <input id="editPic" placeholder="Enter Photo URL">
+        <button type="button" onclick="saveProfile()">Save Profile</button>
+        <div class="divider"></div>
+        <label>Change Admin PIN</label>
+        <input id="newPIN" placeholder="Enter New PIN" type="password">
+        <button type="button" onclick="changePIN()" style="background:#eab308;color:#0f172a">Change PIN</button>
+      </div>
+      <div id="tab-links" class="tabBox">
+        <label>Select Option</label>
+        <select id="existingSection" onchange="renderEditLinks()"></select>
+        <div class="moveBtns">
+          <button type="button" onclick="moveSection(-1)">⬆️ Move Up</button>
+          <button type="button" onclick="moveSection(1)">⬇️ Move Down</button>
+        </div>
+        <button type="button" class="delSectionBtn" onclick="deleteCurrentSection()">🗑️ Delete This Option</button>
+        <div id="editList" style="margin-top:14px"></div>
+        <div class="divider"></div>
+        <label>Add Link To This Option</label>
+        <input id="existLinkTitle" placeholder="Link Title">
+        <input id="existLinkUrl" placeholder="https://...">
+        <button type="button" onclick="addToExisting()" style="background:#0284c7">Add Link</button>
+      </div>
+      <div id="tab-add" class="tabBox">
+        <label>Select Option / Create New</label>
+        <select id="addSelect" onchange="onAddSelect()">
+          <option value="__new">+ Create New Option</option>
+        </select>
+        <label>Option Name</label>
+        <input id="newSectionName" placeholder="Example: My Tools">
+        <label>Option Bio / Description</label>
+        <textarea id="newSectionBio" placeholder="Example: My best tools list..."></textarea>
+        <label>First Link Title (Optional)</label>
+        <input id="newLinkTitle" placeholder="Example: My Facebook">
+        <label>First Link URL (Optional)</label>
+        <input id="newLinkUrl" placeholder="https://...">
+        <button type="button" onclick="addNewOption()" style="background:#0284c7">Save Option</button>
+      </div>
+      <button type="button" onclick="logoutAdmin()" style="background:#e2e8f0;color:#0f172a;margin-top:16px">Logout</button>
+    </div>
+    <button type="button" onclick="closeAdmin()" style="background:#e2e8f0;color:#0f172a">Close</button>
   </div>
-  <button type="button" onclick="closeAdmin()" style="background:rgba(255,255,255,.2);color:#fff">Close</button>
-</div></div>
-<script>
+</div>
+
+<!-- FIREBASE SDK + PORTFOLIO LOGIC -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+let db = null;
+let portfolioRef = null;
+let cloudPIN = null;
+
+function setStatus(txt, ok = true) {
+  const el = document.getElementById('fbStatus');
+  if (el) {
+    el.innerText = txt;
+    el.style.color = ok ? '#0284c7' : '#ef4444';
+  }
+}
+
+try {
+  if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    portfolioRef = doc(db, "portfolio", "mainData");
+
+    onSnapshot(portfolioRef, (snap) => {
+      setStatus("● Live Synced with Firebase", true);
+      if (snap.exists()) {
+        const d = snap.data();
+        if (d.name) {
+          document.getElementById('profileName').innerText = d.name;
+          document.getElementById('mainName').innerText = d.name;
+          sSet('cth_name', d.name);
+        }
+        if (d.bio) {
+          document.getElementById('bioText').innerText = d.bio;
+          sSet('cth_bio', d.bio);
+        }
+        if (d.pic) {
+          document.getElementById('profilePic').src = d.pic;
+          sSet('cth_pic', d.pic);
+        }
+        if (d.sectionsHTML && d.sectionsHTML.indexOf('sec glass') > -1) {
+          document.getElementById('allSections').innerHTML = d.sectionsHTML;
+          sSet('cth_sections', d.sectionsHTML);
+          refreshSectionList();
+        }
+        if (d.pin) {
+          cloudPIN = d.pin;
+          sSet('cth_pin', d.pin);
+        }
+      }
+    }, (err) => {
+      setStatus("Offline Mode (Local Storage)", false);
+    });
+  } else {
+    setStatus("Firebase Config Needed (Using Local Backup)", false);
+  }
+} catch (e) {
+  setStatus("Local Storage Mode", false);
+}
+
+async function syncToFirebase(extra = {}) {
+  const payload = {
+    name: document.getElementById('profileName').innerText,
+    bio: document.getElementById('bioText').innerText,
+    pic: document.getElementById('profilePic').src,
+    sectionsHTML: document.getElementById('allSections').innerHTML,
+    pin: getPIN(),
+    updatedAt: Date.now(),
+    ...extra
+  };
+  sSet('cth_name', payload.name);
+  sSet('cth_bio', payload.bio);
+  sSet('cth_pic', payload.pic);
+  sSet('cth_sections', payload.sectionsHTML);
+
+  if (portfolioRef) {
+    try {
+      await setDoc(portfolioRef, payload, { merge: true });
+      setStatus("● Saved to Firebase", true);
+    } catch (e) {
+      alert("Firebase Save Error: Firestore Rules চেক করো।");
+    }
+  }
+}
+
 function sGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-var isAdmin=false; var DEFAULT_PIN='019752';
-function getPIN(){var s=sGet('cth_pin'); return s?s:DEFAULT_PIN;}
-function openAdmin(){var p=document.getElementById('adminPanel'); p.style.display='grid'; p.classList.add('open'); try{refreshSectionList();}catch(e){}}
-function closeAdmin(){var p=document.getElementById('adminPanel'); p.style.display='none'; p.classList.remove('open');}
-function checkPIN(){var v=document.getElementById('pinInput').value.trim(); var msg=document.getElementById('loginMsg'); if(v===getPIN()){isAdmin=true; msg.style.color='#4ade80'; msg.innerText='Login Successful'; document.getElementById('loginBox').style.display='none'; document.getElementById('adminForm').style.display='block'; showTab('profile');} else {msg.style.color='#ff6b6b'; msg.innerText='Incorrect PIN. Try Again.';}}
-function logoutAdmin(){isAdmin=false;document.getElementById('adminForm').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('pinInput').value='';}
-function changePIN(){var n=document.getElementById('newPIN').value.trim(); if(!n) return; sSet('cth_pin',n); alert('PIN Changed');}
-function showTab(name){var t=['profile','links','add']; for(var i=0;i<t.length;i++){document.getElementById('tab-'+t[i]).classList.remove('show'); document.getElementById('tabBtn'+(i+1)).classList.remove('active');} document.getElementById('tab-'+name).classList.add('show'); if(name==='profile') document.getElementById('tabBtn1').classList.add('active'); if(name==='links'){document.getElementById('tabBtn2').classList.add('active'); renderEditLinks();} if(name==='add'){document.getElementById('tabBtn3').classList.add('active'); refreshAddSelect();}}
-function getSectionByName(name){var a=document.querySelectorAll('#allSections .sec'); for(var i=0;i<a.length;i++){if(a[i].getAttribute('data-section')===name) return a[i];} return null;}
-function refreshSectionList(){var sel=document.getElementById('existingSection'); if(!sel) return; var cur=sel.value; sel.innerHTML=''; var list=document.querySelectorAll('#allSections .sec'); for(var i=0;i<list.length;i++){var o=document.createElement('option'); o.value=list[i].getAttribute('data-section'); o.textContent=list[i].getAttribute('data-section'); sel.appendChild(o);} if(cur) sel.value=cur; renderEditLinks(); refreshAddSelect();}
-function refreshAddSelect(){var sel=document.getElementById('addSelect'); if(!sel) return; var cur=sel.value; sel.innerHTML='<option value="__new">+ Create New Option</option>'; var list=document.querySelectorAll('#allSections .sec'); for(var i=0;i<list.length;i++){var o=document.createElement('option'); o.value=list[i].getAttribute('data-section'); o.textContent='Edit: '+list[i].getAttribute('data-section'); sel.appendChild(o);} if(cur) sel.value=cur;}
-function onAddSelect(){var v=document.getElementById('addSelect').value; if(v==='__new'){document.getElementById('newSectionName').value=''; document.getElementById('newSectionBio').value='';} else {var sec=getSectionByName(v); if(sec){document.getElementById('newSectionName').value=v; document.getElementById('newSectionBio').value=sec.querySelector('.secBio')?sec.querySelector('.secBio').innerText:'';}}}
-function createLinkEl(t,u){var a=document.createElement('a'); a.className='linkItem'; a.href=u; a.target='_blank'; var b=document.createElement('b'); b.innerText=t; var s=document.createElement('span'); s.className='link-url'; s.innerText=u; a.appendChild(b); a.appendChild(s); return a;}
-function deleteCurrentSection(){if(!isAdmin) return; var sel=document.getElementById('existingSection'); if(!confirm('Delete "'+sel.value+'" ?')) return; var sec=getSectionByName(sel.value); if(sec){sec.remove(); saveSections(); refreshSectionList();}}
-function moveSection(dir){if(!isAdmin) return; var sel=document.getElementById('existingSection'); var sec=getSectionByName(sel.value); var parent=document.getElementById('allSections'); if(dir===-1){var p=sec.previousElementSibling; if(p) parent.insertBefore(sec,p); else {alert('Already at Top'); return;}} else {var n=sec.nextElementSibling; if(n) parent.insertBefore(n,sec); else {alert('Already at Bottom'); return;}} saveSections(); refreshSectionList(); document.getElementById('existingSection').value=sel.value;}
-function renderEditLinks(){var sel=document.getElementById('existingSection'); if(!sel||!sel.value) return; var sec=getSectionByName(sel.value); var box=document.getElementById('editList'); box.innerHTML=''; if(!sec) return; var links=sec.querySelectorAll('.linkItem'); if(!links.length){box.innerHTML='<p style="font-size:12px;opacity:.7">No Link yet.</p>'; return;} for(var i=0;i<links.length;i++){(function(el){var title=el.querySelector('b').innerText; var url=el.querySelector('.link-url').innerText; var div=document.createElement('div'); div.className='editRow'; var b=document.createElement('b'); b.innerText=title; var sp=document.createElement('span'); sp.innerText=url; var btns=document.createElement('div'); btns.className='rowBtns'; var up=document.createElement('button'); up.type='button'; up.innerText='⬆️'; up.onclick=function(){var p=el.previousElementSibling; if(p){el.parentNode.insertBefore(el,p); saveSections(); renderEditLinks();}}; var down=document.createElement('button'); down.type='button'; down.innerText='⬇️'; down.onclick=function(){var n=el.nextElementSibling; if(n){el.parentNode.insertBefore(n,el); saveSections(); renderEditLinks();}}; var e=document.createElement('button'); e.type='button'; e.innerText='Edit'; e.onclick=function(){var nt=prompt('Edit Title',title); if(nt===null) return; var nu=prompt('Edit URL',url); if(nu===null) return; el.querySelector('b').innerText=nt; el.querySelector('.link-url').innerText=nu; el.href=nu; saveSections(); renderEditLinks();}; var d=document.createElement('button'); d.type='button'; d.innerText='Delete'; d.style.background='#ff4444'; d.style.color='#fff'; d.onclick=function(){if(confirm('Delete?')){el.remove(); saveSections(); renderEditLinks();}}; btns.appendChild(up); btns.appendChild(down); btns.appendChild(e); btns.appendChild(d); div.appendChild(b); div.appendChild(sp); div.appendChild(btns); box.appendChild(div);})(links[i]);}}
-function addToExisting(){if(!isAdmin) return; var secName=document.getElementById('existingSection').value; var title=document.getElementById('existLinkTitle').value.trim(); var url=document.getElementById('existLinkUrl').value.trim(); if(!title||!url) return; var el=getSectionByName(secName); el.querySelector('.linkList').appendChild(createLinkEl(title,url)); saveSections(); renderEditLinks(); document.getElementById('existLinkTitle').value=''; document.getElementById('existLinkUrl').value='';}
-function addNewOption(){if(!isAdmin) return; var sec=document.getElementById('newSectionName').value.trim(); var bio=document.getElementById('newSectionBio').value.trim(); var title=document.getElementById('newLinkTitle').value.trim(); var url=document.getElementById('newLinkUrl').value.trim(); if(!sec){alert('Enter Option Name'); return;} var ex=getSectionByName(sec); if(ex){ex.querySelector('.secBio').innerText=bio; if(title&&url) ex.querySelector('.linkList').appendChild(createLinkEl(title,url));} else {var d=document.createElement('div'); d.className='sec glass'; d.setAttribute('data-section',sec); var h=document.createElement('h3'); h.innerText=sec; var p=document.createElement('p'); p.className='secBio'; p.innerText=bio; var l=document.createElement('div'); l.className='linkList'; if(title&&url) l.appendChild(createLinkEl(title,url)); d.appendChild(h); d.appendChild(p); d.appendChild(l); document.getElementById('allSections').appendChild(d);} document.getElementById('newSectionName').value=''; document.getElementById('newSectionBio').value=''; document.getElementById('newLinkTitle').value=''; document.getElementById('newLinkUrl').value=''; saveSections(); refreshSectionList(); showTab('links');}
-function saveProfile(){if(!isAdmin) return; var n=document.getElementById('editName').value.trim(); var b=document.getElementById('editBio').value.trim(); var p=document.getElementById('editPic').value.trim(); if(n){document.getElementById('profileName').innerText=n; document.getElementById('mainName').innerText=n; sSet('cth_name',n);} if(b){document.getElementById('bioText').innerText=b; sSet('cth_bio',b);} if(p){document.getElementById('profilePic').src=p; sSet('cth_pic',p);} saveSections(); alert('Saved'); closeAdmin();}
-function saveSections(){sSet('cth_sections', document.getElementById('allSections').innerHTML);}
-try{var sn=sGet('cth_name'); if(sn){document.getElementById('profileName').innerText=sn; document.getElementById('mainName').innerText=sn;} var sb=sGet('cth_bio'); if(sb) document.getElementById('bioText').innerText=sb; var sp=sGet('cth_pic'); if(sp) document.getElementById('profilePic').src=sp; var ss=sGet('cth_sections'); if(ss && ss.indexOf('sec glass')>-1) document.getElementById('allSections').innerHTML=ss;}catch(e){}
-var tapCount=0, tapTimer=null;
-document.getElementById('profilePic').addEventListener('click', function(){tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(function(){tapCount=0;},1500); if(tapCount>=5){tapCount=0; openAdmin();}});
-// SCROLL LIQUID - খুব হালকা, চিকন দাগ
-var ticking=false;
-function onScrollLiquid(){if(ticking) return; ticking=true; requestAnimationFrame(function(){var glasses=document.querySelectorAll('.glass'); for(var i=0;i<glasses.length;i++){var r=glasses[i].getBoundingClientRect(); var center=(r.top + r.height/2 - window.innerHeight/2)/window.innerHeight; var shine=center*140; shine=Math.max(-70,Math.min(70,shine)); glasses[i].style.setProperty('--shine', shine+'%');} ticking=false;});}
+let isAdmin = false;
+const DEFAULT_PIN = '019752';
+function getPIN(){ return cloudPIN || sGet('cth_pin') || DEFAULT_PIN; }
+
+window.openAdmin = function(){
+  const p = document.getElementById('adminPanel');
+  p.style.display = 'grid';
+  p.classList.add('open');
+  try{ refreshSectionList(); }catch(e){}
+};
+window.closeAdmin = function(){
+  const p = document.getElementById('adminPanel');
+  p.style.display = 'none';
+  p.classList.remove('open');
+};
+window.checkPIN = function(){
+  const v = document.getElementById('pinInput').value.trim();
+  const msg = document.getElementById('loginMsg');
+  if(v === getPIN()){
+    isAdmin = true;
+    msg.style.color = '#16a34a';
+    msg.innerText = 'Login Successful';
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('adminForm').style.display = 'block';
+    showTab('profile');
+  } else {
+    msg.style.color = '#ef4444';
+    msg.innerText = 'Incorrect PIN. Try Again.';
+  }
+};
+window.logoutAdmin = function(){
+  isAdmin = false;
+  document.getElementById('adminForm').style.display = 'none';
+  document.getElementById('loginBox').style.display = 'block';
+  document.getElementById('pinInput').value = '';
+};
+window.changePIN = async function(){
+  const n = document.getElementById('newPIN').value.trim();
+  if(!n) return;
+  cloudPIN = n;
+  sSet('cth_pin', n);
+  await syncToFirebase({ pin: n });
+  alert('PIN Changed & Synced');
+};
+window.showTab = function(name){
+  const t = ['profile','links','add'];
+  for(let i=0;i<t.length;i++){
+    document.getElementById('tab-'+t[i]).classList.remove('show');
+    document.getElementById('tabBtn'+(i+1)).classList.remove('active');
+  }
+  document.getElementById('tab-'+name).classList.add('show');
+  if(name==='profile') document.getElementById('tabBtn1').classList.add('active');
+  if(name==='links'){ document.getElementById('tabBtn2').classList.add('active'); renderEditLinks(); }
+  if(name==='add'){ document.getElementById('tabBtn3').classList.add('active'); refreshAddSelect(); }
+};
+function getSectionByName(name){
+  const a = document.querySelectorAll('#allSections .sec');
+  for(let i=0;i<a.length;i++){ if(a[i].getAttribute('data-section')===name) return a[i]; }
+  return null;
+}
+function refreshSectionList(){
+  const sel = document.getElementById('existingSection');
+  if(!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '';
+  const list = document.querySelectorAll('#allSections .sec');
+  for(let i=0;i<list.length;i++){
+    const o = document.createElement('option');
+    o.value = list[i].getAttribute('data-section');
+    o.textContent = list[i].getAttribute('data-section');
+    sel.appendChild(o);
+  }
+  if(cur) sel.value = cur;
+  renderEditLinks();
+  refreshAddSelect();
+}
+function refreshAddSelect(){
+  const sel = document.getElementById('addSelect');
+  if(!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="__new">+ Create New Option</option>';
+  const list = document.querySelectorAll('#allSections .sec');
+  for(let i=0;i<list.length;i++){
+    const o = document.createElement('option');
+    o.value = list[i].getAttribute('data-section');
+    o.textContent = 'Edit: ' + list[i].getAttribute('data-section');
+    sel.appendChild(o);
+  }
+  if(cur) sel.value = cur;
+}
+window.onAddSelect = function(){
+  const v = document.getElementById('addSelect').value;
+  if(v==='__new'){
+    document.getElementById('newSectionName').value = '';
+    document.getElementById('newSectionBio').value = '';
+  } else {
+    const sec = getSectionByName(v);
+    if(sec){
+      document.getElementById('newSectionName').value = v;
+      document.getElementById('newSectionBio').value = sec.querySelector('.secBio') ? sec.querySelector('.secBio').innerText : '';
+    }
+  }
+};
+function createLinkEl(t,u){
+  const a = document.createElement('a');
+  a.className = 'linkItem';
+  a.href = u;
+  a.target = '_blank';
+  const b = document.createElement('b');
+  b.innerText = t;
+  const s = document.createElement('span');
+  s.className = 'link-url';
+  s.innerText = u;
+  a.appendChild(b);
+  a.appendChild(s);
+  return a;
+}
+window.deleteCurrentSection = async function(){
+  if(!isAdmin) return;
+  const sel = document.getElementById('existingSection');
+  if(!confirm('Delete "'+sel.value+'" ?')) return;
+  const sec = getSectionByName(sel.value);
+  if(sec){ sec.remove(); await syncToFirebase(); refreshSectionList(); }
+};
+window.moveSection = async function(dir){
+  if(!isAdmin) return;
+  const sel = document.getElementById('existingSection');
+  const sec = getSectionByName(sel.value);
+  const parent = document.getElementById('allSections');
+  if(dir===-1){
+    const p = sec.previousElementSibling;
+    if(p) parent.insertBefore(sec,p); else { alert('Already at Top'); return; }
+  } else {
+ 
