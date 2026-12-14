@@ -25,10 +25,10 @@ body{
 /* WHITE FROSTED LIQUID GLASS */
 .glass{
   position:relative;
-  background:rgba(255,255,255,.62);
+  background:rgba(255,255,255,.64);
   backdrop-filter:blur(22px) saturate(180%);
   -webkit-backdrop-filter:blur(22px) saturate(180%);
-  border:1px solid rgba(255,255,255,.88);
+  border:1px solid rgba(255,255,255,.90);
   border-radius:30px;
   box-shadow:0 12px 36px rgba(15,23,42,.07), inset 0 1px 1px rgba(255,255,255,.95);
   overflow:hidden;
@@ -67,7 +67,7 @@ h1{
   border:3px solid rgba(255,255,255,.95);
   box-shadow:0 10px 25px rgba(14,165,233,.18);
   object-fit:cover;background:#e2e8f0;
-  position:relative;z-index:2;cursor:pointer;touch-action:manipulation;
+  position:relative;z-index:2;
 }
 .hero h2{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-top:14px;color:#0f172a;position:relative;z-index:2}
 .hero p{font-size:14px;line-height:1.7;color:#334155;max-width:640px;margin:12px auto;position:relative;z-index:2}
@@ -79,15 +79,15 @@ h1{
 .linkList{display:flex;flex-direction:column;gap:12px;position:relative;z-index:2}
 .linkItem{
   padding:16px 18px;border-radius:18px;
-  border:1px solid rgba(255,255,255,.9);
-  background:rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.92);
+  background:rgba(255,255,255,.58);
   box-shadow:0 4px 14px rgba(15,23,42,.04);
   display:block;text-decoration:none;color:#0f172a;
   transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
 }
 .linkItem:hover{
   transform:translateY(-2px);
-  background:rgba(255,255,255,.85);
+  background:rgba(255,255,255,.88);
   box-shadow:0 8px 20px rgba(14,165,233,.12);
 }
 .linkItem b{font-size:14px;display:block;margin-bottom:4px;word-break:break-word;color:#0f172a}
@@ -100,47 +100,6 @@ h1{
 .card h3,.card p{position:relative;z-index:2}
 .card h3{font-family:'Space Grotesk',sans-serif;font-size:18px;color:#0f172a}
 .card p{font-size:13px;color:#475569;line-height:1.6;margin-top:6px}
-
-/* WHITE LIQUID GLASS ADMIN PANEL */
-#adminPanel{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);backdrop-filter:blur(10px);z-index:99999;place-items:center;padding:16px;overflow:auto}
-#adminPanel.open{display:grid}
-.panel{
-  width:100%;max-width:520px;padding:28px 24px;
-  background:rgba(255,255,255,.88);
-  backdrop-filter:blur(24px);
-  border:1px solid #fff;
-  border-radius:34px;
-  box-shadow:0 24px 60px rgba(15,23,42,.18);
-  color:#0f172a;max-height:92vh;overflow:auto;
-}
-.panel h3{font-family:'Space Grotesk',sans-serif;font-size:24px;color:#0f172a}
-.panel input,.panel textarea,.panel select{
-  width:100%;padding:13px 16px;border-radius:14px;
-  border:1px solid rgba(148,163,184,.45);
-  background:rgba(255,255,255,.9);
-  color:#0f172a;margin:6px 0;outline:none;font-size:14px;
-}
-.panel input:focus,.panel textarea:focus,.panel select:focus{border-color:#0284c7}
-.panel button{
-  width:100%;padding:13px;border-radius:14px;border:0;
-  background:#0f172a;color:#fff;font-weight:700;cursor:pointer;margin-top:8px;
-}
-.panel label{font-size:12px;color:#475569;font-weight:600;display:block;margin-top:12px}
-.divider{height:1px;background:rgba(148,163,184,.3);margin:18px 0}
-#loginMsg{font-size:14px;font-weight:700;margin-top:10px;min-height:20px}
-.tabs{display:flex;gap:8px;margin:16px 0}
-.tabs button{flex:1;padding:11px 6px;font-size:12px;border-radius:12px;background:rgba(15,23,42,.07);color:#0f172a;border:1px solid rgba(15,23,42,.12);font-weight:700;cursor:pointer}
-.tabs button.active{background:#0284c7;color:#fff;border-color:#0284c7}
-.tabBox{display:none}.tabBox.show{display:block}
-.editRow{background:rgba(255,255,255,.75);border:1px solid rgba(148,163,184,.35);border-radius:14px;padding:12px;margin:8px 0}
-.editRow b{font-size:13px;display:block;word-break:break-all;color:#0f172a}
-.editRow span{font-size:12px;color:#0284c7;word-break:break-all}
-.editRow .rowBtns{display:flex;gap:8px;margin-top:8px}
-.editRow .rowBtns button{padding:8px;font-size:12px;margin:0}
-.moveBtns{display:flex;gap:8px;margin-top:12px}
-.moveBtns button{flex:1;padding:11px !important;font-size:13px !important;margin:0 !important}
-.delSectionBtn{width:100%;padding:11px;border-radius:12px;border:0;background:#ef4444 !important;color:#fff !important;font-weight:800;cursor:pointer;margin-top:8px}
-.syncBadge{font-size:11px;color:#0284c7;font-weight:600;margin-top:6px;display:inline-block}
 </style>
 </head>
 <body>
@@ -158,6 +117,10 @@ h1{
       <h3>My Websites</h3>
       <p class="secBio"></p>
       <div class="linkList">
+        <a class="linkItem" href="https://th.wuaze.com" target="_blank">
+          <b>TH Web Service</b>
+          <span class="link-url">https://th.wuaze.com</span>
+        </a>
         <a class="linkItem" href="https://github.com/TahamidOfficial" target="_blank">
           <b>My Portfolio</b>
           <span class="link-url">https://github.com/TahamidOfficial</span>
@@ -197,299 +160,84 @@ h1{
   <p style="text-align:center;font-size:12px;color:#64748b;margin-top:22px">© CYBER TAHAMID HOSSAIN. All Rights Reserved.</p>
 </div>
 
-<!-- ADMIN PANEL -->
-<div id="adminPanel">
-  <div class="panel">
-    <h3>Admin Panel</h3>
-    <span class="syncBadge" id="fbStatus">Connecting to Firebase...</span>
-    <div id="loginBox">
-      <label>Enter Admin PIN</label>
-      <input type="password" id="pinInput" placeholder="Enter PIN" inputmode="numeric">
-      <button type="button" onclick="checkPIN()">Login</button>
-      <p id="loginMsg"></p>
-    </div>
-    <div id="adminForm" style="display:none">
-      <div class="tabs">
-        <button type="button" id="tabBtn1" class="active" onclick="showTab('profile')">1. Profile</button>
-        <button type="button" id="tabBtn2" onclick="showTab('links')">2. Edit Link</button>
-        <button type="button" id="tabBtn3" onclick="showTab('add')">3. Add Option</button>
-      </div>
-      <div id="tab-profile" class="tabBox show">
-        <label>Name Change</label>
-        <input id="editName" placeholder="Enter New Name">
-        <label>Bio Change</label>
-        <textarea id="editBio" placeholder="Enter New Bio"></textarea>
-        <label>Photo Change (Photo URL)</label>
-        <input id="editPic" placeholder="Enter Photo URL">
-        <button type="button" onclick="saveProfile()">Save Profile</button>
-        <div class="divider"></div>
-        <label>Change Admin PIN</label>
-        <input id="newPIN" placeholder="Enter New PIN" type="password">
-        <button type="button" onclick="changePIN()" style="background:#eab308;color:#0f172a">Change PIN</button>
-      </div>
-      <div id="tab-links" class="tabBox">
-        <label>Select Option</label>
-        <select id="existingSection" onchange="renderEditLinks()"></select>
-        <div class="moveBtns">
-          <button type="button" onclick="moveSection(-1)">⬆️ Move Up</button>
-          <button type="button" onclick="moveSection(1)">⬇️ Move Down</button>
-        </div>
-        <button type="button" class="delSectionBtn" onclick="deleteCurrentSection()">🗑️ Delete This Option</button>
-        <div id="editList" style="margin-top:14px"></div>
-        <div class="divider"></div>
-        <label>Add Link To This Option</label>
-        <input id="existLinkTitle" placeholder="Link Title">
-        <input id="existLinkUrl" placeholder="https://...">
-        <button type="button" onclick="addToExisting()" style="background:#0284c7">Add Link</button>
-      </div>
-      <div id="tab-add" class="tabBox">
-        <label>Select Option / Create New</label>
-        <select id="addSelect" onchange="onAddSelect()">
-          <option value="__new">+ Create New Option</option>
-        </select>
-        <label>Option Name</label>
-        <input id="newSectionName" placeholder="Example: My Tools">
-        <label>Option Bio / Description</label>
-        <textarea id="newSectionBio" placeholder="Example: My best tools list..."></textarea>
-        <label>First Link Title (Optional)</label>
-        <input id="newLinkTitle" placeholder="Example: My Facebook">
-        <label>First Link URL (Optional)</label>
-        <input id="newLinkUrl" placeholder="https://...">
-        <button type="button" onclick="addNewOption()" style="background:#0284c7">Save Option</button>
-      </div>
-      <button type="button" onclick="logoutAdmin()" style="background:#e2e8f0;color:#0f172a;margin-top:16px">Logout</button>
-    </div>
-    <button type="button" onclick="closeAdmin()" style="background:#e2e8f0;color:#0f172a">Close</button>
-  </div>
-</div>
-
-<!-- FIREBASE SDK + PORTFOLIO LOGIC -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAMxoGMsZipSdj69UMNpNyIDjDhT9QrVI4",
+  authDomain: "tahamid-portfolio.firebaseapp.com",
+  databaseURL: "https://tahamid-portfolio-default-rtdb.firebaseio.com",
+  projectId: "tahamid-portfolio",
+  storageBucket: "tahamid-portfolio.firebasestorage.app",
+  messagingSenderId: "131270989833",
+  appId: "1:131270989833:web:3d3c465f8a8dce4b0a80d8",
+  measurementId: "G-P7Y72P3WE1"
 };
 
-let db = null;
-let portfolioRef = null;
-let cloudPIN = null;
+const app = initializeApp(firebaseConfig);
+try { getAnalytics(app); } catch (e) {}
+const db = getFirestore(app);
+const portfolioRef = doc(db, "portfolio", "mainData");
 
-function setStatus(txt, ok = true) {
-  const el = document.getElementById('fbStatus');
-  if (el) {
-    el.innerText = txt;
-    el.style.color = ok ? '#0284c7' : '#ef4444';
+function sGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+function applyData(d) {
+  if (!d) return;
+  if (d.name) {
+    document.getElementById('profileName').innerText = d.name;
+    document.getElementById('mainName').innerText = d.name;
+    document.title = d.name;
+    sSet('cth_name', d.name);
+  }
+  if (d.bio) {
+    document.getElementById('bioText').innerText = d.bio;
+    sSet('cth_bio', d.bio);
+  }
+  if (d.pic) {
+    document.getElementById('profilePic').src = d.pic;
+    sSet('cth_pic', d.pic);
+  }
+  if (d.sectionsHTML && d.sectionsHTML.indexOf('sec glass') > -1) {
+    document.getElementById('allSections').innerHTML = d.sectionsHTML;
+    sSet('cth_sections', d.sectionsHTML);
   }
 }
 
 try {
-  if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-    portfolioRef = doc(db, "portfolio", "mainData");
+  applyData({
+    name: sGet('cth_name'),
+    bio: sGet('cth_bio'),
+    pic: sGet('cth_pic'),
+    sectionsHTML: sGet('cth_sections')
+  });
+} catch (e) {}
 
-    onSnapshot(portfolioRef, (snap) => {
-      setStatus("● Live Synced with Firebase", true);
-      if (snap.exists()) {
-        const d = snap.data();
-        if (d.name) {
-          document.getElementById('profileName').innerText = d.name;
-          document.getElementById('mainName').innerText = d.name;
-          sSet('cth_name', d.name);
-        }
-        if (d.bio) {
-          document.getElementById('bioText').innerText = d.bio;
-          sSet('cth_bio', d.bio);
-        }
-        if (d.pic) {
-          document.getElementById('profilePic').src = d.pic;
-          sSet('cth_pic', d.pic);
-        }
-        if (d.sectionsHTML && d.sectionsHTML.indexOf('sec glass') > -1) {
-          document.getElementById('allSections').innerHTML = d.sectionsHTML;
-          sSet('cth_sections', d.sectionsHTML);
-          refreshSectionList();
-        }
-        if (d.pin) {
-          cloudPIN = d.pin;
-          sSet('cth_pin', d.pin);
-        }
-      }
-    }, (err) => {
-      setStatus("Offline Mode (Local Storage)", false);
-    });
-  } else {
-    setStatus("Firebase Config Needed (Using Local Backup)", false);
+onSnapshot(portfolioRef, (snap) => {
+  if (snap.exists()) {
+    applyData(snap.data());
   }
-} catch (e) {
-  setStatus("Local Storage Mode", false);
-}
+});
 
-async function syncToFirebase(extra = {}) {
-  const payload = {
-    name: document.getElementById('profileName').innerText,
-    bio: document.getElementById('bioText').innerText,
-    pic: document.getElementById('profilePic').src,
-    sectionsHTML: document.getElementById('allSections').innerHTML,
-    pin: getPIN(),
-    updatedAt: Date.now(),
-    ...extra
-  };
-  sSet('cth_name', payload.name);
-  sSet('cth_bio', payload.bio);
-  sSet('cth_pic', payload.pic);
-  sSet('cth_sections', payload.sectionsHTML);
-
-  if (portfolioRef) {
-    try {
-      await setDoc(portfolioRef, payload, { merge: true });
-      setStatus("● Saved to Firebase", true);
-    } catch (e) {
-      alert("Firebase Save Error: Firestore Rules চেক করো।");
+let ticking = false;
+function onScrollLiquid(){
+  if(ticking) return;
+  ticking = true;
+  requestAnimationFrame(function(){
+    const glasses = document.querySelectorAll('.glass');
+    for(let i=0;i<glasses.length;i++){
+      const r = glasses[i].getBoundingClientRect();
+      const center = (r.top + r.height/2 - window.innerHeight/2) / window.innerHeight;
+      const shine = Math.max(-70, Math.min(70, center * 140));
+      glasses[i].style.setProperty('--shine', shine + '%');
     }
-  }
+    ticking = false;
+  });
 }
-
-function sGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-let isAdmin = false;
-const DEFAULT_PIN = '019752';
-function getPIN(){ return cloudPIN || sGet('cth_pin') || DEFAULT_PIN; }
-
-window.openAdmin = function(){
-  const p = document.getElementById('adminPanel');
-  p.style.display = 'grid';
-  p.classList.add('open');
-  try{ refreshSectionList(); }catch(e){}
-};
-window.closeAdmin = function(){
-  const p = document.getElementById('adminPanel');
-  p.style.display = 'none';
-  p.classList.remove('open');
-};
-window.checkPIN = function(){
-  const v = document.getElementById('pinInput').value.trim();
-  const msg = document.getElementById('loginMsg');
-  if(v === getPIN()){
-    isAdmin = true;
-    msg.style.color = '#16a34a';
-    msg.innerText = 'Login Successful';
-    document.getElementById('loginBox').style.display = 'none';
-    document.getElementById('adminForm').style.display = 'block';
-    showTab('profile');
-  } else {
-    msg.style.color = '#ef4444';
-    msg.innerText = 'Incorrect PIN. Try Again.';
-  }
-};
-window.logoutAdmin = function(){
-  isAdmin = false;
-  document.getElementById('adminForm').style.display = 'none';
-  document.getElementById('loginBox').style.display = 'block';
-  document.getElementById('pinInput').value = '';
-};
-window.changePIN = async function(){
-  const n = document.getElementById('newPIN').value.trim();
-  if(!n) return;
-  cloudPIN = n;
-  sSet('cth_pin', n);
-  await syncToFirebase({ pin: n });
-  alert('PIN Changed & Synced');
-};
-window.showTab = function(name){
-  const t = ['profile','links','add'];
-  for(let i=0;i<t.length;i++){
-    document.getElementById('tab-'+t[i]).classList.remove('show');
-    document.getElementById('tabBtn'+(i+1)).classList.remove('active');
-  }
-  document.getElementById('tab-'+name).classList.add('show');
-  if(name==='profile') document.getElementById('tabBtn1').classList.add('active');
-  if(name==='links'){ document.getElementById('tabBtn2').classList.add('active'); renderEditLinks(); }
-  if(name==='add'){ document.getElementById('tabBtn3').classList.add('active'); refreshAddSelect(); }
-};
-function getSectionByName(name){
-  const a = document.querySelectorAll('#allSections .sec');
-  for(let i=0;i<a.length;i++){ if(a[i].getAttribute('data-section')===name) return a[i]; }
-  return null;
-}
-function refreshSectionList(){
-  const sel = document.getElementById('existingSection');
-  if(!sel) return;
-  const cur = sel.value;
-  sel.innerHTML = '';
-  const list = document.querySelectorAll('#allSections .sec');
-  for(let i=0;i<list.length;i++){
-    const o = document.createElement('option');
-    o.value = list[i].getAttribute('data-section');
-    o.textContent = list[i].getAttribute('data-section');
-    sel.appendChild(o);
-  }
-  if(cur) sel.value = cur;
-  renderEditLinks();
-  refreshAddSelect();
-}
-function refreshAddSelect(){
-  const sel = document.getElementById('addSelect');
-  if(!sel) return;
-  const cur = sel.value;
-  sel.innerHTML = '<option value="__new">+ Create New Option</option>';
-  const list = document.querySelectorAll('#allSections .sec');
-  for(let i=0;i<list.length;i++){
-    const o = document.createElement('option');
-    o.value = list[i].getAttribute('data-section');
-    o.textContent = 'Edit: ' + list[i].getAttribute('data-section');
-    sel.appendChild(o);
-  }
-  if(cur) sel.value = cur;
-}
-window.onAddSelect = function(){
-  const v = document.getElementById('addSelect').value;
-  if(v==='__new'){
-    document.getElementById('newSectionName').value = '';
-    document.getElementById('newSectionBio').value = '';
-  } else {
-    const sec = getSectionByName(v);
-    if(sec){
-      document.getElementById('newSectionName').value = v;
-      document.getElementById('newSectionBio').value = sec.querySelector('.secBio') ? sec.querySelector('.secBio').innerText : '';
-    }
-  }
-};
-function createLinkEl(t,u){
-  const a = document.createElement('a');
-  a.className = 'linkItem';
-  a.href = u;
-  a.target = '_blank';
-  const b = document.createElement('b');
-  b.innerText = t;
-  const s = document.createElement('span');
-  s.className = 'link-url';
-  s.innerText = u;
-  a.appendChild(b);
-  a.appendChild(s);
-  return a;
-}
-window.deleteCurrentSection = async function(){
-  if(!isAdmin) return;
-  const sel = document.getElementById('existingSection');
-  if(!confirm('Delete "'+sel.value+'" ?')) return;
-  const sec = getSectionByName(sel.value);
-  if(sec){ sec.remove(); await syncToFirebase(); refreshSectionList(); }
-};
-window.moveSection = async function(dir){
-  if(!isAdmin) return;
-  const sel = document.getElementById('existingSection');
-  const sec = getSectionByName(sel.value);
-  const parent = document.getElementById('allSections');
-  if(dir===-1){
-    const p = sec.previousElementSibling;
-    if(p) parent.insertBefore(sec,p); else { alert('Already at Top'); return; }
-  } else {
- 
+window.addEventListener('scroll', onScrollLiquid, { passive: true });
+onScrollLiquid();
+</script>
+</body>
+</html>
